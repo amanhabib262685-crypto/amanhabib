@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}</style>
+<title>Amanullah Aman</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one calm column. Deep green hero with the bismillah, then plain sections with generous space. */
+:root {
+  --bg: #f2f6f4;
+  --surface: #ffffff;
+  --fg: #12231f;
+  --muted: #4c615b;
+  --line: #d3dfda;
+  --accent: #0d6a5a;
+  --hero-bg: #0d3b33;
+  --hero-fg: #eaf4f0;
+  --gold: #c9a24a;
+  --f-display-bn: "Noto Serif Bengali", "Hind Siliguri", serif;
+  --f-display-en: "Fraunces", Georgia, serif;
+  --f-body-bn: "Hind Siliguri", system-ui, sans-serif;
+  --f-body-en: "Inter", system-ui, sans-serif;
+  --f-arabic: "Amiri", "Traditional Arabic", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1714; --surface: #12241f; --fg: #e6f0ec; --muted: #9db4ad; --line: #24403a;
+    --accent: #4fc2ab; --hero-bg: #08231e; --hero-fg: #eaf4f0; --gold: #d9b45c; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b1714; --surface: #12241f; --fg: #e6f0ec; --muted: #9db4ad; --line: #24403a;
+  --accent: #4fc2ab; --hero-bg: #08231e; --hero-fg: #eaf4f0; --gold: #d9b45c; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--f-body-bn); font-size: 17px; line-height: 1.75;
+}
+html[data-lang="en"] body { font-family: var(--f-body-en); line-height: 1.65; }
+html[data-lang="en"] .bn { display: none !important; }
+html:not([data-lang="en"]) .en { display: none !important; }
+.wrap {
+  max-width: 760px; margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+.hero {
+  background: var(--hero-bg); color: var(--hero-fg);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 20px);
+  padding-bottom: 56px;
+  background-image: radial-gradient(circle at 85% 10%, rgba(201,162,74,.14), transparent 45%);
+}
+.bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 40px; }
+.brand { font-family: var(--f-display-en); font-weight: 500; letter-spacing: .04em; opacity: .85; }
+.switch { display: inline-flex; border: 1px solid rgba(234,244,240,.35); border-radius: 999px; overflow: hidden; }
+.switch button {
+  font: inherit; font-size: 14px; background: transparent; color: var(--hero-fg);
+  border: 0; padding: 6px 16px; cursor: pointer;
+}
+html:not([data-lang="en"]) .switch [data-set="bn"],
+html[data-lang="en"] .switch [data-set="en"] { background: var(--hero-fg); color: var(--hero-bg); font-weight: 600; }
+.bismillah {
+  font-family: var(--f-arabic); font-size: clamp(26px, 6vw, 38px); line-height: 1.8;
+  color: var(--gold); margin: 0 0 16px; direction: rtl; text-align: right;
+}
+h1 {
+  margin: 0; font-size: clamp(38px, 9vw, 64px); line-height: 1.15; text-wrap: balance; font-weight: 700;
+  font-family: var(--f-display-bn);
+}
+html[data-lang="en"] h1 { font-family: var(--f-display-en); line-height: 1.05; }
+.tagline { margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.tagline span {
+  border: 1px solid rgba(201,162,74,.6); color: var(--hero-fg);
+  padding: 4px 14px; border-radius: 999px; font-size: 15px;
+}
+.hero p.lead { max-width: 52ch; margin: 24px 0 0; color: rgba(234,244,240,.88); }
+
+section { padding-block: 48px; border-bottom: 1px solid var(--line); }
+section:last-of-type { border-bottom: 0; }
+h2 {
+  margin: 0 0 20px; font-size: 26px; line-height: 1.3; font-weight: 700; text-wrap: balance;
+  font-family: var(--f-display-bn);
+}
+html[data-lang="en"] h2 { font-family: var(--f-display-en); }
+h3 {
+  margin: 32px 0 14px; font-size: 20px; line-height: 1.4; font-weight: 700; color: var(--accent);
+  font-family: var(--f-display-bn); text-wrap: balance;
+}
+html[data-lang="en"] h3 { font-family: var(--f-display-en); }
+h3:first-of-type { margin-top: 0; }
+
+.intro {
+  margin: 0 0 28px; padding: 14px 18px; border-left: 3px solid var(--gold);
+  background: var(--surface); border-radius: 0 10px 10px 0; max-width: 62ch; color: var(--muted);
+}
+.bio p { margin: 0 0 1.2em; max-width: 62ch; }
+.dua { color: var(--accent); }
+
+.edu { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.edu li {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 14px 18px; display: grid; gap: 2px; min-width: 0;
+}
+.edu .level { font-weight: 600; font-size: 18px; }
+.edu .where { color: var(--muted); font-size: 15px; overflow-wrap: anywhere; }
+.edu .tag {
+  justify-self: start; font-size: 14px; color: var(--accent); font-weight: 600;
+  letter-spacing: .02em; font-variant-numeric: tabular-nums;
+}
+
+.timeline { list-style: none; margin: 0; padding: 0 0 0 6px; border-left: 2px solid var(--line); }
+.timeline li { position: relative; padding: 0 0 22px 22px; min-width: 0; }
+.timeline li::before {
+  content: ""; position: absolute; left: -8px; top: .55em; width: 12px; height: 12px;
+  border-radius: 50%; background: var(--accent); border: 2px solid var(--bg);
+}
+.timeline .yr { display: block; font-weight: 700; color: var(--accent); font-size: 18px; font-variant-numeric: tabular-nums; }
+.timeline .tx { display: block; overflow-wrap: anywhere; }
+.timeline .tx + .tx { margin-top: 4px; }
+
+.contact { display: grid; gap: 14px; }
+.row {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 16px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; min-width: 0;
+}
+.row .info { flex: 1 1 220px; min-width: 0; }
+.row .label { font-size: 14px; color: var(--muted); }
+.row .value {
+  font-size: 18px; font-weight: 600; overflow-wrap: anywhere; user-select: all;
+  font-variant-numeric: tabular-nums;
+}
+.row .note { font-size: 14px; color: var(--muted); margin-top: 2px; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn {
+  font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; text-decoration: none;
+  padding: 8px 16px; border-radius: 8px; border: 1px solid var(--accent);
+  background: transparent; color: var(--accent); display: inline-block;
+}
+.btn.fill { background: var(--accent); color: var(--bg); }
+.btn:hover { filter: brightness(1.1); }
+footer { padding-block: 28px; color: var(--muted); font-size: 14px; }
+@media (prefers-reduced-motion: no-preference) {
+  .btn { transition: filter .15s; }
+}
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="bar">
+      <span class="brand">amanhabib</span>
+      <div class="switch" role="group" aria-label="Language">
+        <button type="button" id="lang-bn" data-set="bn">বাংলা</button>
+        <button type="button" id="lang-en" data-set="en">English</button>
+      </div>
+    </div>
+    <p class="bismillah" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+    <h1><span class="bn">আমানুল্লাহ আমান</span><span class="en">Amanullah Aman</span></h1>
+    <div class="tagline">
+      <span class="bn">হাফেজ</span><span class="en">Hafez</span>
+      <span class="bn">আলিম</span><span class="en">Alim</span>
+      <span class="bn">তাফসির বিভাগে ডিগ্রি</span><span class="en">Degree in Tafsir</span>
+      <span class="bn">তাকমিল (দাওরা)</span><span class="en">Takmil (Dawra)</span>
+    </div>
+    <p class="lead">
+      <span class="bn">কুরআনের হাফেজ। আলিয়া ও কওমি, দুই ধারার শিক্ষার্থী।</span>
+      <span class="en">A Hafez of the Quran, a student of both the Alia and Qawmi paths.</span>
+    </p>
+  </div>
+</header>
+
+<main>
+  <section class="about">
+    <div class="wrap">
+      <h2><span class="bn">জীবনী</span><span class="en">Biography</span></h2>
+      <p class="intro bn">আমানুল্লাহ আমান, হাফেজ, আলিম, তাফসির বিভাগের স্নাতক এবং তাকমিল (দাওরা) সম্পন্নকারী।</p>
+      <p class="intro en">Amanullah Aman: Hafez, Alim, graduate of the Tafsir department, and Takmil (Dawra) graduate.</p>
+      <div class="bio">
+        <p class="bn">১৬ মে ২০০৩। আলহাজ্ব হজরত মাওলানা মানসুর আহমদ রহমতুল্লাহি আলাইহির ঘরে আমার জন্ম। পাঁচ বছর বয়সে পিতার হাত ধরে জ্ঞানের পথে আমার যাত্রা শুরু হলো, উসমানিয়া কওমিয়া আরাবিয়া মাদ্রাসায়। পিতা সেখানে কিতাব বিভাগে পাঠদান করতেন। আমি ভর্তি হলাম নুরানীতে, তারপর কেরাত বিভাগে।</p>
+        <p class="bn">২০১২ সালে আমার বড় ভাই আলহাজ্ব হজরত মাওলানা আব্দুল্লাহ আল-মাহমুদ হাফিজাহুল্লাহ প্রতিষ্ঠা করলেন দারুল এহসান ক্যাডেট মাদ্রাসা। বাবা আমাকে সেখানে ভর্তি করে দিলেন। ২০১৪ সালে পঞ্চম শ্রেণির পরীক্ষা দিয়ে আমি প্রবেশ করলাম হেফজখানায়, আর ২০১৭ সালে পূর্ণ হলো পবিত্র কুরআনের হিফজ।</p>
+        <p class="bn">এই পথে আমার মায়ের অবদান ছিল সবচেয়ে বেশি। অথচ ২০১৫ সালে, আমার হিফজ যখন মাত্র তিন পারা, মা ইন্তেকাল করলেন। যাঁর অবদানে আমার এই যাত্রা, তিনি আমার সফলতার দিনটা দেখে যেতে পারলেন না। এই ব্যথা আজও বুকে বয়ে বেড়াই। তবু আল্লাহর রহমতে আমি কুরআনের হিফজ পূর্ণ করেছি। <span class="dua">আল্লাহ তাআলা আমার মাকে জান্নাতুল ফিরদাউস দান করুন, আমীন।</span></p>
+        <p class="bn">২০১৮ সালে জেডিসি পরীক্ষা (অষ্টম শ্রেণি) দিলাম, আর শুরু করলাম হিফজের শুনানি।</p>
+        <p class="bn">আলিয়া ধারায় ২০২১ সালে বাহারচর ইসলামিয়া দাখিল মাদ্রাসা থেকে দাখিল দিলাম। এরপর শরীয়তপুর ইসলামিয়া কামিল মাদ্রাসায় আলিম, পরীক্ষা ২০২৩ সালে। ২০২৪ থেকে ২০২৬ সাল, এই তিন বছরে একই মাদ্রাসা থেকে তাফসির বিভাগে ডিগ্রি সম্পন্ন করেছি।</p>
+        <p class="bn">কওমি ধারায় ছোটবেলায় উসমানিয়া কওমিয়া আরাবিয়া মাদ্রাসায় আমার হাতেখড়ি হয়েছিল। মাঝখানে অনেক বছরের বিরতি গেল। তারপর ২০২০ সালে নতুন করে আবার শুরু করলাম কওমি ধারার পথচলা। ওই বছর জামিয়া ইসলামিয়া ফুরকানিয়া, লাউখোলা, জাজিরা, শরীয়তপুরে নাহবেমীর জামাতে ভর্তি হলাম। ২০২১ সালে জামিয়াতুস সুন্নাহ, শিবচর, মাদারীপুরে হেদায়াতুন নাহু জামাতে পড়লাম। ২০২২ সালে বাহাদুরপুর মাদ্রাসায় শরহে বেকায়া জামাতে ভর্তি হলাম। ২০২৩ সালে উসমানিয়া কওমিয়া আরাবিয়া, শরীয়তপুর থেকে শরহে বেকায়ার পরীক্ষা দিলাম। ২০২৪ সালে আবার জামিয়াতুস সুন্নাহয় জালালাইন জামাতে ভর্তি হলাম।</p>
+        <p class="bn">২০২৫ সালের জানুয়ারিতে, জালালাইন জামাতে পড়াকালীন, আমার বাবা ইন্তেকাল করলেন। <span class="dua">আল্লাহ তাআলা আমার বাবাকে জান্নাতুল ফিরদাউস দান করুন, আমীন।</span> ওই বছর মিশকাত জামাতের পরীক্ষা দিলাম। এরপর ঢাকার মোহাম্মদপুরের সাত মসজিদে, শাইখুল হাদিস আল্লামা আজিজুল হক রহমতুল্লাহি আলাইহির প্রতিষ্ঠিত জামিয়া রহমানিয়া আরাবিয়া থেকে তাকমিল সম্পন্ন করেছি।</p>
+
+        <p class="en">I was born on 16 May 2003 to Alhaj Hazrat Maulana Mansur Ahmad, may Allah have mercy on him. At the age of five, holding my father's hand, I began my journey of knowledge at Usmania Qawmia Arabia Madrasa. My father taught in the kitab section there. I was admitted to Nurani, and then studied in the Qirat section.</p>
+        <p class="en">In 2012 my elder brother, Alhaj Hazrat Maulana Abdullah Al-Mahmud, may Allah protect him, founded Darul Ehsan Cadet Madrasa, and my father enrolled me there. In 2014 I sat the class five exam and entered the hifz section, and in 2017 my memorisation of the Holy Quran was complete.</p>
+        <p class="en">My mother's contribution on this path was the greatest. Yet in 2015, when I had memorised only three parts, my mother passed away. The one whose effort made my journey possible could not see the day of my success. I still carry that pain in my heart. Even so, by the mercy of Allah, I completed the memorisation of the Quran. <span class="dua">May Allah grant my mother the highest Paradise, Jannatul Firdaus. Ameen.</span></p>
+        <p class="en">In 2018 I sat the JDC exam (class eight) and began the hifz shunani.</p>
+        <p class="en">On the Alia path, I took the Dakhil exam in 2021 from Baharchar Islamia Dakhil Madrasa. Then I studied Alim at Shariatpur Islamia Kamil Madrasa and sat the exam in 2023. Over three years, 2024 to 2026, I completed my degree in the Tafsir department at the same madrasa.</p>
+        <p class="en">On the Qawmi path, my first lessons were at Usmania Qawmia Arabia Madrasa in childhood. Then came a gap of many years. In 2020 I started the Qawmi path afresh. That year I joined the Nahwemir class at Jamia Islamia Furqania, Laukhola, Jazira, Shariatpur. In 2021 I studied Hidayatun Nahw at Jamiatus Sunnah, Shibchar, Madaripur. In 2022 I joined the Sharhe Wiqaya class at Bahadurpur Madrasa. In 2023 I sat the Sharhe Wiqaya exam from Usmania Qawmia Arabia, Shariatpur. In 2024 I joined the Jalalain class at Jamiatus Sunnah again.</p>
+        <p class="en">In January 2025, while I was in the Jalalain class, my father passed away. <span class="dua">May Allah grant my father the highest Paradise, Jannatul Firdaus. Ameen.</span> That year I sat the Mishkat class exam. After that I completed Takmil at Jamia Rahmania Arabia, Sat Masjid, Mohammadpur, Dhaka, founded by Shaykhul Hadith Allama Azizul Haq, may Allah have mercy on him.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2><span class="bn">শিক্ষাগত যোগ্যতা</span><span class="en">Education</span></h2>
+
+      <h3><span class="bn">হিফজ</span><span class="en">Hifz</span></h3>
+      <ul class="edu">
+        <li>
+          <span class="tag"><span class="bn">২০১৪–২০১৭</span><span class="en">2014–2017</span></span>
+          <span class="level"><span class="bn">হাফেজ, সম্পূর্ণ কুরআন মুখস্থ</span><span class="en">Hafez, complete memorisation of the Quran</span></span>
+          <span class="where"><span class="bn">দারুল এহসান ক্যাডেট মাদ্রাসা</span><span class="en">Darul Ehsan Cadet Madrasa</span></span>
+        </li>
+      </ul>
+
+      <h3><span class="bn">আলিয়া ধারা</span><span class="en">Alia track</span></h3>
+      <ul class="edu">
+        <li>
+          <span class="tag"><span class="bn">২০২১</span><span class="en">2021</span></span>
+          <span class="level"><span class="bn">দাখিল</span><span class="en">Dakhil</span></span>
+          <span class="where"><span class="bn">বাহারচর ইসলামিয়া দাখিল মাদ্রাসা</span><span class="en">Baharchar Islamia Dakhil Madrasa</span></span>
+        </li>
+        <li>
+          <span class="tag"><span class="bn">পরীক্ষা ২০২৩</span><span class="en">Exam 2023</span></span>
+          <span class="level"><span class="bn">আলিম</span><span class="en">Alim</span></span>
+          <span class="where"><span class="bn">শরীয়তপুর ইসলামিয়া কামিল মাদ্রাসা</span><span class="en">Shariatpur Islamia Kamil Madrasa</span></span>
+        </li>
+        <li>
+          <span class="tag"><span class="bn">২০২৪–২০২৬</span><span class="en">2024–2026</span></span>
+          <span class="level"><span class="bn">ডিগ্রি, তাফসির বিভাগ</span><span class="en">Degree, Department of Tafsir</span></span>
+          <span class="where"><span class="bn">শরীয়তপুর ইসলামিয়া কামিল মাদ্রাসা</span><span class="en">Shariatpur Islamia Kamil Madrasa</span></span>
+        </li>
+      </ul>
+
+      <h3><span class="bn">কওমি ধারা</span><span class="en">Qawmi track</span></h3>
+      <ul class="edu">
+        <li>
+          <span class="tag"><span class="bn">শৈশব</span><span class="en">Childhood</span></span>
+          <span class="level"><span class="bn">নুরানী ও কেরাত বিভাগ</span><span class="en">Nurani and Qirat sections</span></span>
+          <span class="where"><span class="bn">উসমানিয়া কওমিয়া আরাবিয়া মাদ্রাসা</span><span class="en">Usmania Qawmia Arabia Madrasa</span></span>
+        </li>
+        <li>
+          <span class="tag"><span class="bn">২০২০</span><span class="en">2020</span></span>
+          <span class="level"><span class="bn">নাহবেমীর</span><span class="en">Nahwemir</span></span>
+          <span class="where"><span class="bn">জামিয়া ইসলামিয়া ফুরকানিয়া, লাউখোলা, জাজিরা, শরীয়তপুর</span><span class="en">Jamia Islamia Furqania, Laukhola, Jazira, Shariatpur</span></span>
+        </li>
+        <li>
+          <span class="tag"><span class="bn">২০২১</span><span class="en">2021</span></span>
+          <span class="level"><span class="bn">হেদায়াতুন নাহু</span><span class="en">Hidayatun Nahw</span></span>
+          <span class="where"><span class="bn">জামিয়াতুস সুন্নাহ, শিবচর, মাদারীপুর</span><span class="en">Jamiatus Sunnah, Shibchar, Madaripur</span></span>
+        </li>
+        <li>
+          <span class="tag"><span class="bn">২০২২–২০২৩</span><span class="en">2022–2023</span></span>
+          <span class="level"><span class="bn">শরহে বেকায়া</span><span class="en">Sharhe Wiqaya</span></span>
+          <span class="where"><span class="bn">বাহাদুরপুর মাদ্রাসায় ভর্তি (২০২২); পরীক্ষা উসমানিয়া কওমিয়া আরাবিয়া, শরীয়তপুর থেকে (২০২৩)</span><span class="en">Joined Bahadurpur Madrasa (2022); exam from Usmania Qawmia Arabia, Shariatpur (2023)</span></span>
+        </li>
+        <li>
+          <span class="tag"><span class="bn">২০২৪</span><span class="en">2024</span></span>
+          <span class="level"><span class="bn">জালালাইন</span><span class="en">Jalalain</span></span>
+          <span class="where"><span class="bn">জামিয়াতুস সুন্নাহ, শিবচর, মাদারীপুর</span><span class="en">Jamiatus Sunnah, Shibchar, Madaripur</span></span>
+        </li>
+        <li>
+          <span class="tag"><span class="bn">২০২৫</span><span class="en">2025</span></span>
+          <span class="level"><span class="bn">মিশকাত</span><span class="en">Mishkat</span></span>
+          <span class="where"><span class="bn">জামিয়াতুস সুন্নাহ, শিবচর, মাদারীপুর</span><span class="en">Jamiatus Sunnah, Shibchar, Madaripur</span></span>
+        </li>
+        <li>
+          <span class="tag"><span class="bn">২০২৬</span><span class="en">2026</span></span>
+          <span class="level"><span class="bn">তাকমিল (দাওরা), সম্পন্ন</span><span class="en">Takmil (Dawra), completed</span></span>
+          <span class="where"><span class="bn">জামিয়া রহমানিয়া আরাবিয়া, সাত মসজিদ, মোহাম্মদপুর, ঢাকা</span><span class="en">Jamia Rahmania Arabia, Sat Masjid, Mohammadpur, Dhaka</span></span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2><span class="bn">শিক্ষাজীবনের পথচলা</span><span class="en">Journey through the years</span></h2>
+      <ol class="timeline">
+        <li><span class="yr"><span class="bn">২০০৩</span><span class="en">2003</span></span>
+          <span class="tx"><span class="bn">১৬ মে, জন্ম।</span><span class="en">Born on 16 May.</span></span></li>
+        <li><span class="yr"><span class="bn">৫ বছর বয়সে</span><span class="en">At age five</span></span>
+          <span class="tx"><span class="bn">পিতার হাত ধরে উসমানিয়া কওমিয়া আরাবিয়া মাদ্রাসায় নুরানীতে ভর্তি; পরে কেরাত বিভাগে পড়াশোনা।</span><span class="en">Admitted to Nurani at Usmania Qawmia Arabia Madrasa with my father; later studied in the Qirat section.</span></span></li>
+        <li><span class="yr"><span class="bn">২০১২</span><span class="en">2012</span></span>
+          <span class="tx"><span class="bn">বড় ভাই দারুল এহসান ক্যাডেট মাদ্রাসা প্রতিষ্ঠা করেন; সেখানে ভর্তি।</span><span class="en">My elder brother founded Darul Ehsan Cadet Madrasa; I was enrolled there.</span></span></li>
+        <li><span class="yr"><span class="bn">২০১৪</span><span class="en">2014</span></span>
+          <span class="tx"><span class="bn">পঞ্চম শ্রেণির পরীক্ষা; হেফজখানায় ভর্তি।</span><span class="en">Class five exam; entered the hifz section.</span></span></li>
+        <li><span class="yr"><span class="bn">২০১৫</span><span class="en">2015</span></span>
+          <span class="tx"><span class="bn">মায়ের ইন্তেকাল, তখন হিফজ তিন পারা।</span><span class="en">My mother passed away, when I had memorised three parts.</span></span></li>
+        <li><span class="yr"><span class="bn">২০১৭</span><span class="en">2017</span></span>
+          <span class="tx"><span class="bn">কুরআনের হিফজ সম্পন্ন, হাফেজ।</span><span class="en">Completed memorising the Quran and became a Hafez.</span></span></li>
+        <li><span class="yr"><span class="bn">২০১৮</span><span class="en">2018</span></span>
+          <span class="tx"><span class="bn">জেডিসি পরীক্ষা (অষ্টম শ্রেণি); হিফজের শুনানি শুরু।</span><span class="en">JDC exam (class eight); began the hifz shunani.</span></span></li>
+        <li><span class="yr"><span class="bn">২০২০</span><span class="en">2020</span></span>
+          <span class="tx"><span class="bn">নতুন করে কওমি ধারায়: জামিয়া ইসলামিয়া ফুরকানিয়ায় নাহবেমীর জামাত।</span><span class="en">Started the Qawmi path afresh: Nahwemir class at Jamia Islamia Furqania.</span></span></li>
+        <li><span class="yr"><span class="bn">২০২১</span><span class="en">2021</span></span>
+          <span class="tx"><span class="bn">বাহারচর ইসলামিয়া দাখিল মাদ্রাসা থেকে দাখিল।</span><span class="en">Dakhil from Baharchar Islamia Dakhil Madrasa.</span></span>
+          <span class="tx"><span class="bn">জামিয়াতুস সুন্নাহ, শিবচরে হেদায়াতুন নাহু জামাত।</span><span class="en">Hidayatun Nahw class at Jamiatus Sunnah, Shibchar.</span></span></li>
+        <li><span class="yr"><span class="bn">২০২২</span><span class="en">2022</span></span>
+          <span class="tx"><span class="bn">বাহাদুরপুর মাদ্রাসায় শরহে বেকায়া জামাতে ভর্তি।</span><span class="en">Joined the Sharhe Wiqaya class at Bahadurpur Madrasa.</span></span></li>
+        <li><span class="yr"><span class="bn">২০২৩</span><span class="en">2023</span></span>
+          <span class="tx"><span class="bn">শরীয়তপুর ইসলামিয়া কামিল মাদ্রাসা থেকে আলিম পরীক্ষা।</span><span class="en">Alim exam from Shariatpur Islamia Kamil Madrasa.</span></span>
+          <span class="tx"><span class="bn">উসমানিয়া কওমিয়া আরাবিয়া, শরীয়তপুর থেকে শরহে বেকায়ার পরীক্ষা।</span><span class="en">Sharhe Wiqaya exam from Usmania Qawmia Arabia, Shariatpur.</span></span></li>
+        <li><span class="yr"><span class="bn">২০২৪</span><span class="en">2024</span></span>
+          <span class="tx"><span class="bn">জামিয়াতুস সুন্নাহ, শিবচরে জালালাইন জামাত। তাফসির বিভাগে ডিগ্রির পড়া শুরু।</span><span class="en">Jalalain class at Jamiatus Sunnah, Shibchar. Began the degree in Tafsir.</span></span></li>
+        <li><span class="yr"><span class="bn">২০২৫</span><span class="en">2025</span></span>
+          <span class="tx"><span class="bn">জানুয়ারিতে, জালালাইন জামাতে পড়াকালীন বাবার ইন্তেকাল।</span><span class="en">In January, while I was in the Jalalain class, my father passed away.</span></span>
+          <span class="tx"><span class="bn">মিশকাত জামাতের পরীক্ষা।</span><span class="en">Mishkat class exam.</span></span></li>
+        <li><span class="yr"><span class="bn">২০২৬</span><span class="en">2026</span></span>
+          <span class="tx"><span class="bn">তাফসির বিভাগে ডিগ্রি সম্পন্ন। জামিয়া রহমানিয়া আরাবিয়া, সাত মসজিদ, মোহাম্মদপুর, ঢাকা থেকে তাকমিল সম্পন্ন।</span><span class="en">Completed the degree in Tafsir. Completed Takmil at Jamia Rahmania Arabia, Sat Masjid, Mohammadpur, Dhaka.</span></span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2><span class="bn">যোগাযোগ</span><span class="en">Contact</span></h2>
+      <div class="contact">
+        <div class="row">
+          <div class="info">
+            <div class="label">WhatsApp · Telegram · IMO</div>
+            <div class="value" id="v-chat">01311174403</div>
+            <div class="note"><span class="bn">তিনটিতেই এই নম্বর। IMO-তে খুঁজতে নম্বরটি কপি করে নিন।</span><span class="en">The same number on all three. For IMO, copy the number and search for it in the app.</span></div>
+          </div>
+          <div class="actions">
+            <a class="btn fill" href="https://wa.me/8801311174403" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn fill" href="https://t.me/+8801311174403" target="_blank" rel="noopener">Telegram</a>
+            <button type="button" class="btn fill" data-copy="v-chat" data-label="IMO">IMO</button>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="info">
+            <div class="label">Facebook</div>
+            <div class="value"><span class="bn">আমার ফেসবুক প্রোফাইল</span><span class="en">My Facebook profile</span></div>
+          </div>
+          <div class="actions"><a class="btn fill" href="https://www.facebook.com/share/1AVyVRWU2M/" target="_blank" rel="noopener"><span class="bn">খুলুন</span><span class="en">Open</span></a></div>
+        </div>
+
+        <div class="row">
+          <div class="info">
+            <div class="label">Email</div>
+            <div class="value" id="v-email">amanhabib262685@gmail.com</div>
+          </div>
+          <div class="actions"><button type="button" class="btn" data-copy="v-email"><span class="bn">কপি</span><span class="en">Copy</span></button></div>
+        </div>
+
+        <div class="row">
+          <div class="info">
+            <div class="label"><span class="bn">শুধু ফোন কলের জন্য</span><span class="en">Phone calls only</span></div>
+            <div class="value" id="v-call1">01635132446</div>
+          </div>
+          <div class="actions"><button type="button" class="btn" data-copy="v-call1"><span class="bn">কপি</span><span class="en">Copy</span></button></div>
+        </div>
+
+        <div class="row">
+          <div class="info">
+            <div class="label"><span class="bn">শুধু ফোন কলের জন্য</span><span class="en">Phone calls only</span></div>
+            <div class="value" id="v-call2">01411676865</div>
+          </div>
+          <div class="actions"><button type="button" class="btn" data-copy="v-call2"><span class="bn">কপি</span><span class="en">Copy</span></button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Amanullah Aman</div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var saved = null;
+  try { saved = localStorage.getItem("amanhabib-lang"); } catch (e) {}
+  setLang(saved === "en" ? "en" : "bn");
+
+  function setLang(l) {
+    if (l === "en") { root.setAttribute("data-lang", "en"); root.lang = "en"; }
+    else { root.removeAttribute("data-lang"); root.lang = "bn"; }
+    try { localStorage.setItem("amanhabib-lang", l); } catch (e) {}
+  }
+  document.querySelectorAll(".switch button").forEach(function (b) {
+    b.addEventListener("click", function () { setLang(b.getAttribute("data-set")); });
+  });
+
+  function selectText(el) {
+    var r = document.createRange(); r.selectNodeContents(el);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+  document.querySelectorAll("[data-copy]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var el = document.getElementById(btn.getAttribute("data-copy"));
+      var done = function (ok) {
+        var old = btn.innerHTML;
+        var en = root.getAttribute("data-lang") === "en";
+        btn.textContent = ok ? (en ? "Number copied" : "নম্বর কপি হয়েছে") : (en ? "Selected" : "সিলেক্ট হয়েছে");
+        setTimeout(function () { btn.innerHTML = old; }, 1800);
+      };
+      try {
+        navigator.clipboard.writeText(el.textContent.trim()).then(function () { done(true); }, function () { selectText(el); done(false); });
+      } catch (e) { selectText(el); done(false); }
+    });
+  });
+})();
+</script>
+
+</html>
